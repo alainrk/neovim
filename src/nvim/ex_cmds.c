@@ -5021,3 +5021,18 @@ void ex_oldfiles(exarg_T *eap)
     }
   }
 }
+
+/// ":end": go to the end of the file, if additional parameters are given, they are printed at the
+/// end of the operation
+void ex_end(exarg_T *eap)
+{
+  // Move cursor to the last line of the buffer
+  curwin->w_cursor.lnum = curbuf->b_ml.ml_line_count;
+  // Move to the beginning of the line
+  beginline(BL_WHITE | BL_FIX);
+  // Set the cursor want column
+  curwin->w_set_curswant = true;
+  // Print a message
+  msg(_(eap->arg), 0);
+
+}

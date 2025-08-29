@@ -901,6 +901,12 @@ M.cmds = {
     func = 'ex_emenu',
   },
   {
+    command = 'end',
+    flags = bit.bor(TRLBAR, CMDWIN, LOCK_OK, EXTRA),
+    addr_type = 'ADDR_NONE',
+    func = 'ex_end',
+  },
+  {
     command = 'endif',
     flags = bit.bor(TRLBAR, SBOXOK, CMDWIN, LOCK_OK),
     addr_type = 'ADDR_NONE',
